@@ -122,6 +122,16 @@ public extension DeviceConfigurationSharing {
     var isConfigurationSharingEnabled: Bool { true }
 }
 
+/// A device several controllers use at once (for example a CGM a phone and a watch both read). The
+/// controller that set it up can change its configuration at any time, and the others follow.
+public protocol ShareableDeviceControl: DeviceConfigurationSharing, DeviceManager {
+    /// The export this manager was built from changed (for example a new sensor or pairing code). Take
+    /// it on in place, keeping this manager and what it holds open (such as its Bluetooth central).
+    /// The host calls it only on a manager built with `init(adopting:localState:)`, with an export
+    /// whose `managerIdentifier` is this manager's `pluginIdentifier`.
+    func adoptConfiguration(_ configuration: SharedDeviceConfiguration)
+}
+
 /// A device whose hardware allows one controller at a time. Release, take and readiness say
 /// nothing about who the controllers are; that is the host's business.
 public protocol ExclusiveDeviceControl: DeviceConfigurationSharing {
@@ -138,6 +148,11 @@ public protocol ExclusiveDeviceControl: DeviceConfigurationSharing {
     /// The link is up and the device has answered. Default: true.
     var isControlReady: Bool { get }
 
+    /// When this controller found, on reaching the device, that another controller has used it since
+    /// its own last contact. The kit then stops: it sends the device nothing until `takeControl()`.
+    /// Nil when it has not, and after a take. Default: nil.
+    var otherControllerDetectedAt: Date? { get }
+
     /// Whether taking control with this export and local state means finding the device first
     /// (the host may need to keep its screen or radio awake). Default: false.
     static func takeControlNeedsSearch(adopting configuration: SharedDeviceConfiguration, localState: [String: Any]?) -> Bool
@@ -145,6 +160,7 @@ public protocol ExclusiveDeviceControl: DeviceConfigurationSharing {
 
 public extension ExclusiveDeviceControl {
     var isControlReady: Bool { true }
+    var otherControllerDetectedAt: Date? { nil }
     static func takeControlNeedsSearch(adopting configuration: SharedDeviceConfiguration, localState: [String: Any]?) -> Bool { false }
 }
 
