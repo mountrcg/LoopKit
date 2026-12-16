@@ -128,6 +128,7 @@
 		434C5FA0209ABD4700B2FD1A /* QuantityFormatterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 434C5F9F209ABD4700B2FD1A /* QuantityFormatterTests.swift */; };
 		4352A73C20DECF0700CAC200 /* CGMManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4352A73B20DECF0600CAC200 /* CGMManager.swift */; };
 		5B16B7C672EBB933AAC82F77 /* SmartwatchManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53F70BD36C31A8ABBF7893D /* SmartwatchManager.swift */; };
+		F962B56C792898E0B63FB241 /* RemoteRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 306B0D3C8288F3B32B81C84C /* RemoteRequest.swift */; };
 		87DDB056C1A2676A74A7174C /* SmartwatchActionError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D5E88CCC0907F94409DA4E2 /* SmartwatchActionError.swift */; };
 		5907D79087422A43F6904C39 /* DeviceManagerPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EDC5C0D8D0ADADC90FB7896 /* DeviceManagerPlugin.swift */; };
 		4353D16F203D104F007B4ECD /* CarbStoreError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4353D16E203D104F007B4ECD /* CarbStoreError.swift */; };
@@ -408,6 +409,7 @@
 		89BE75C324649C4C00B145D9 /* RoundedCorners.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89BE75C224649C4C00B145D9 /* RoundedCorners.swift */; };
 		89BE75C524649C8100B145D9 /* NewScheduleItemEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89BE75C424649C8100B145D9 /* NewScheduleItemEditor.swift */; };
 		89BE75C72464B4A900B145D9 /* Environment+Dismiss.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89BE75C62464B4A900B145D9 /* Environment+Dismiss.swift */; };
+		88AB6B3C97BAC53F0CF9D059 /* Environment+AllowDebugFeatures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54F1BA45BC14FB46294B5D3E /* Environment+AllowDebugFeatures.swift */; };
 		89BE75CB2464BC2000B145D9 /* AlertContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89BE75CA2464BC2000B145D9 /* AlertContent.swift */; };
 		89CA2B38226D4456004D9350 /* DateRelativeQuantity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89CA2B37226D4456004D9350 /* DateRelativeQuantity.swift */; };
 		89CAB36B24C9EC25009EE3CE /* DismissibleKeyboardTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89CAB36A24C9EC25009EE3CE /* DismissibleKeyboardTextField.swift */; };
@@ -608,6 +610,7 @@
 		A9E675E122713F4700E25293 /* WeakSynchronizedDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1814B8B226371DF008D2D8E /* WeakSynchronizedDelegate.swift */; };
 		A9E675E222713F4700E25293 /* CGMManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4352A73B20DECF0600CAC200 /* CGMManager.swift */; };
 		E56B6E01B9A25F04279DF442 /* SmartwatchManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53F70BD36C31A8ABBF7893D /* SmartwatchManager.swift */; };
+		ED444DE6810F93EE1362667D /* RemoteRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 306B0D3C8288F3B32B81C84C /* RemoteRequest.swift */; };
 		79BFB4BE74EFBCDAEC647046 /* SmartwatchActionError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D5E88CCC0907F94409DA4E2 /* SmartwatchActionError.swift */; };
 		E4AC322A00C927544001EC76 /* DeviceManagerPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EDC5C0D8D0ADADC90FB7896 /* DeviceManagerPlugin.swift */; };
 		4344022FFB85A42FFA5F38CE /* LoopPluginBundleKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = C16DA83E22E8D88F008624C2 /* LoopPluginBundleKey.swift */; };
@@ -1182,6 +1185,7 @@
 		434FF1F31CF294A9000DB779 /* TextFieldTableViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TextFieldTableViewController.swift; sourceTree = "<group>"; };
 		4352A73B20DECF0600CAC200 /* CGMManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CGMManager.swift; sourceTree = "<group>"; };
 		F53F70BD36C31A8ABBF7893D /* SmartwatchManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartwatchManager.swift; sourceTree = "<group>"; };
+		306B0D3C8288F3B32B81C84C /* RemoteRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteRequest.swift; sourceTree = "<group>"; };
 		2D5E88CCC0907F94409DA4E2 /* SmartwatchActionError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartwatchActionError.swift; sourceTree = "<group>"; };
 		3EDC5C0D8D0ADADC90FB7896 /* DeviceManagerPlugin.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DeviceManagerPlugin.swift; sourceTree = "<group>"; };
 		4353D16E203D104F007B4ECD /* CarbStoreError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarbStoreError.swift; sourceTree = "<group>"; };
@@ -1451,6 +1455,7 @@
 		89BE75C224649C4C00B145D9 /* RoundedCorners.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundedCorners.swift; sourceTree = "<group>"; };
 		89BE75C424649C8100B145D9 /* NewScheduleItemEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewScheduleItemEditor.swift; sourceTree = "<group>"; };
 		89BE75C62464B4A900B145D9 /* Environment+Dismiss.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Environment+Dismiss.swift"; sourceTree = "<group>"; };
+		54F1BA45BC14FB46294B5D3E /* Environment+AllowDebugFeatures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Environment+AllowDebugFeatures.swift"; sourceTree = "<group>"; };
 		89BE75CA2464BC2000B145D9 /* AlertContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertContent.swift; sourceTree = "<group>"; };
 		89CA2B37226D4456004D9350 /* DateRelativeQuantity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateRelativeQuantity.swift; sourceTree = "<group>"; };
 		89CAB36A24C9EC25009EE3CE /* DismissibleKeyboardTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DismissibleKeyboardTextField.swift; sourceTree = "<group>"; };
@@ -2840,6 +2845,7 @@
 			isa = PBXGroup;
 			children = (
 				A98A0C4629C78A270067DE0F /* RemoteActionDelegate.swift */,
+				306B0D3C8288F3B32B81C84C /* RemoteRequest.swift */,
 			);
 			path = Remote;
 			sourceTree = "<group>";
@@ -2883,6 +2889,7 @@
 				1D498E4624D892B0000627F2 /* Environment+Authenticate.swift */,
 				B45AF6EF24D4355A00EEAA4D /* Environment+Colors.swift */,
 				89BE75C62464B4A900B145D9 /* Environment+Dismiss.swift */,
+				54F1BA45BC14FB46294B5D3E /* Environment+AllowDebugFeatures.swift */,
 				B429D66B24BF7204003E1B4A /* GlucoseTrend.swift */,
 				89186C0624BF7FC70003D0F3 /* Guardrail+UI.swift */,
 				C18733A929B9492300519CDF /* HKUnit.swift */,
@@ -3910,6 +3917,7 @@
 				89186C0B24BFD6DB0003D0F3 /* DurationPicker.swift in Sources */,
 				A9D3FF012A6C1944000C891D /* CarbEffectChart.swift in Sources */,
 				89BE75C72464B4A900B145D9 /* Environment+Dismiss.swift in Sources */,
+				88AB6B3C97BAC53F0CF9D059 /* Environment+AllowDebugFeatures.swift in Sources */,
 				43BA717F201EE7090058961E /* GlucoseRangeOverrideTableViewCell.swift in Sources */,
 				14C970782C5A935600E8A01B /* ChartPointsScatterCarbImageLayer.swift in Sources */,
 				89904032245B5CA500F1C0A2 /* Deletable.swift in Sources */,
@@ -4149,6 +4157,7 @@
 				1D1FCE2924BE4F11000300A8 /* TherapySetting.swift in Sources */,
 				4352A73C20DECF0700CAC200 /* CGMManager.swift in Sources */,
 				5B16B7C672EBB933AAC82F77 /* SmartwatchManager.swift in Sources */,
+				F962B56C792898E0B63FB241 /* RemoteRequest.swift in Sources */,
 				87DDB056C1A2676A74A7174C /* SmartwatchActionError.swift in Sources */,
 				5907D79087422A43F6904C39 /* DeviceManagerPlugin.swift in Sources */,
 				4353D16F203D104F007B4ECD /* CarbStoreError.swift in Sources */,
@@ -4494,6 +4503,7 @@
 				A9E675E122713F4700E25293 /* WeakSynchronizedDelegate.swift in Sources */,
 				A9E675E222713F4700E25293 /* CGMManager.swift in Sources */,
 				E56B6E01B9A25F04279DF442 /* SmartwatchManager.swift in Sources */,
+				ED444DE6810F93EE1362667D /* RemoteRequest.swift in Sources */,
 				79BFB4BE74EFBCDAEC647046 /* SmartwatchActionError.swift in Sources */,
 				E4AC322A00C927544001EC76 /* DeviceManagerPlugin.swift in Sources */,
 				4344022FFB85A42FFA5F38CE /* LoopPluginBundleKey.swift in Sources */,
