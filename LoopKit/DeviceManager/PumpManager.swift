@@ -42,28 +42,26 @@ public protocol PumpManagerStatusObserver: AnyObject {
     func pumpManager(_ pumpManager: PumpManager, didUpdate status: PumpManagerStatus, oldStatus: PumpManagerStatus)
 }
 
-/// Calls to the delegate may come from any thread or actor; the delegate decides where its own work runs. A
-/// manager awaits each call before making the next, so the delegate sees them in the order they happened.
 public protocol PumpManagerDelegate: DeviceManagerDelegate, PumpManagerStatusObserver {
-    func pumpManagerBLEHeartbeatDidFire(_ pumpManager: PumpManager) async
+    func pumpManagerBLEHeartbeatDidFire(_ pumpManager: PumpManager)
 
     /// Queries the delegate as to whether Loop requires the pump to provide its own periodic scheduling
     /// via BLE.
     /// This is the companion to `PumpManager.setMustProvideBLEHeartbeat(_:)`
-    func pumpManagerMustProvideBLEHeartbeat(_ pumpManager: PumpManager) async -> Bool
+    func pumpManagerMustProvideBLEHeartbeat(_ pumpManager: PumpManager) -> Bool
 
     /// Informs the delegate that the manager is deactivating and should be deleted
     func pumpManagerWantsDeletion(_ pumpManager: PumpManager) async
 
     /// Informs the delegate that the hardware this PumpManager has been reporting for has been replaced.
-    func pumpManagerPumpWasReplaced(_ pumpManager: PumpManager) async
+    func pumpManagerPumpWasReplaced(_ pumpManager: PumpManager)
 
     /// Triggered when pump model changes. With a more formalized setup flow (which requires a successful model fetch),
     /// this delegate method could go away.
-    func pumpManager(_ pumpManager: PumpManager, didUpdatePumpRecordsBasalProfileStartEvents pumpRecordsBasalProfileStartEvents: Bool) async
+    func pumpManager(_ pumpManager: PumpManager, didUpdatePumpRecordsBasalProfileStartEvents pumpRecordsBasalProfileStartEvents: Bool)
 
     /// Reports an error that should be surfaced to the user
-    func pumpManager(_ pumpManager: PumpManager, didError error: PumpManagerError) async
+    func pumpManager(_ pumpManager: PumpManager, didError error: PumpManagerError)
 
     /// This should be called any time the PumpManager synchronizes with the pump, even if there are no new doses in the log, as changes to lastReconciliation
     /// indicate we can trust insulin delivery status up until that point, even if there are no new doses.
@@ -71,30 +69,26 @@ public protocol PumpManagerDelegate: DeviceManagerDelegate, PumpManagerStatusObs
     /// For pumps with a user interface and dosing history capabilities, lastReconciliation should be reflective of the last time we reconciled fully with pump history, and know
     /// that we have accounted for any external doses. It is possible for the pump to report reservoir data beyond the date of lastReconciliation, and Loop can use it for
     /// calculating IOB.
-    ///
-    /// Returns once the events are stored; throws if they could not be.
-    func pumpManager(_ pumpManager: PumpManager, hasNewPumpEvents events: [NewPumpEvent], lastReconciliation: Date?, replacePendingEvents: Bool) async throws
+    func pumpManager(_ pumpManager: PumpManager, hasNewPumpEvents events: [NewPumpEvent], lastReconciliation: Date?, replacePendingEvents: Bool, completion: @escaping (_ error: Error?) -> Void)
 
-    func pumpManager(_ pumpManager: PumpManager, didReadReservoirValue units: Double, at date: Date) async throws -> (newValue: ReservoirValue, lastValue: ReservoirValue?, areStoredValuesContinuous: Bool)
+    func pumpManager(_ pumpManager: PumpManager, didReadReservoirValue units: Double, at date: Date, completion: @escaping (_ result: Result<(newValue: ReservoirValue, lastValue: ReservoirValue?, areStoredValuesContinuous: Bool), Error>) -> Void)
 
-    func pumpManager(_ pumpManager: PumpManager, didAdjustPumpClockBy adjustment: TimeInterval) async
+    func pumpManager(_ pumpManager: PumpManager, didAdjustPumpClockBy adjustment: TimeInterval)
 
-    /// Informs the delegate that `rawState` has changed and should be persisted.
-    func pumpManagerDidUpdateState(_ pumpManager: PumpManager) async
+    func pumpManagerDidUpdateState(_ pumpManager: PumpManager)
+    
+    func pumpManager(_ pumpManager: PumpManager, didRequestBasalRateScheduleChange basalRateSchedule: BasalRateSchedule, completion: @escaping (Error?) -> Void)
 
-    func pumpManager(_ pumpManager: PumpManager, didRequestBasalRateScheduleChange basalRateSchedule: BasalRateSchedule) async throws
-
-    func startDateToFilterNewPumpEvents(for manager: PumpManager) async -> Date
+    @MainActor
+    func startDateToFilterNewPumpEvents(for manager: PumpManager) -> Date
 
     /// Indicates the system time offset from a trusted time source. If the return value is added to the system time, the result is the trusted time source value. If the trusted time source is earlier than the system time, the return value is negative.
-    /// Read from any thread.
     var detectedSystemTimeOffset: TimeInterval { get }
 
-    /// Indicates if automatic dosing has been enabled. For the manager's UI.
+    /// Indicates if automatic dosing has been enabled
     @MainActor
     var automaticDosingEnabled: Bool { get }
 
-    /// For the manager's UI.
     @MainActor
     var automatedTreatmentState: AutomatedTreatmentState? { get }
 }
@@ -112,6 +106,10 @@ public protocol PumpManager: DeviceManager {
 
     /// All user-selectable maximum bolus volumes, in Units. Must be non-empty. Used during onboarding by therapy settings.
     static var onboardingSupportedMaximumBolusVolumes: [Double] { get }
+
+    /// The queue on which PumpManagerDelegate methods are called
+    /// Setting to nil resets to a default provided by the manager
+    var delegateQueue: DispatchQueue! { get set }
 
     /// Rounds a basal rate in U/hr to a rate supported by this pump.
     ///
@@ -142,8 +140,8 @@ public protocol PumpManager: DeviceManager {
     /// The basal schedule duration increment, beginning at midnight, supported by the pump
     var minimumBasalScheduleEntryDuration: TimeInterval { get }
 
-    /// The primary client receiving notifications about the pump lifecycle. See `PumpManagerDelegate` for how the
-    /// manager calls it.
+    /// The primary client receiving notifications about the pump lifecycle
+    /// All delegate methods are called on `delegateQueue`
     var pumpManagerDelegate: PumpManagerDelegate? { get set }
     
     /// Whether the PumpManager provides DoseEntry values for scheduled basal delivery. If false, Loop will use the basal schedule to infer normal basal delivery during times not overridden by:
@@ -207,12 +205,11 @@ public protocol PumpManager: DeviceManager {
     /// Send a bolus command and handle the result
     ///
     /// - Parameters:
-    ///   - doseId: An identifier the pump manager sets as `DoseEntry.doseId` on the bolus it reports. Opaque to the pump manager.
     ///   - units: The number of units to deliver
-    ///   - activationType: How the bolus was initiated
+    ///   - automatic: Whether the dose was triggered automatically as opposed to commanded by user
     ///   - completion: A closure called after the command is complete
     ///   - error: An optional error describing why the command failed
-    func enactBolus(doseId: UUID, units: Double, activationType: BolusActivationType, completion: @escaping (_ error: PumpManagerError?) -> Void)
+    func enactBolus(decisionId: UUID?, units: Double, activationType: BolusActivationType, completion: @escaping (_ error: PumpManagerError?) -> Void)
 
     /// Cancels the current, in progress, bolus.
     ///
@@ -224,12 +221,11 @@ public protocol PumpManager: DeviceManager {
     /// Send a temporary basal rate command and handle the result
     ///
     /// - Parameters:
-    ///   - doseId: An identifier the pump manager sets as `DoseEntry.doseId` on the temp basal it reports. Opaque to the pump manager.
     ///   - unitsPerHour: The temporary basal rate to set
     ///   - duration: The duration of the temporary basal rate.  If you pass in a duration of 0, that cancels any currently running Temp Basal
     ///   - completion: A closure called after the command is complete
     ///   - error: An optional error describing why the command failed
-    func enactTempBasal(doseId: UUID, unitsPerHour: Double, for duration: TimeInterval, completion: @escaping (_ error: PumpManagerError?) -> Void)
+    func enactTempBasal(decisionId: UUID?, unitsPerHour: Double, for duration: TimeInterval, completion: @escaping (_ error: PumpManagerError?) -> Void)
 
     /// Send a command to the pump to suspend delivery
     ///
@@ -290,10 +286,10 @@ public extension PumpManager {
 
 public extension PumpManager {
 
-    func enactTempBasal(doseId: UUID, unitsPerHour: Double, for duration: TimeInterval) async throws
+    func enactTempBasal(decisionId: UUID?, unitsPerHour: Double, for duration: TimeInterval) async throws
     {
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
-            enactTempBasal(doseId: doseId, unitsPerHour: unitsPerHour, for: duration, completion: { error in
+            enactTempBasal(decisionId: decisionId, unitsPerHour: unitsPerHour, for: duration, completion: { error in
                 if let error = error {
                     continuation.resume(throwing: error)
                 } else {
@@ -303,9 +299,9 @@ public extension PumpManager {
         }
     }
 
-    func enactBolus(doseId: UUID, units: Double, activationType: BolusActivationType) async throws {
+    func enactBolus(decisionId: UUID?, units: Double, activationType: BolusActivationType) async throws {
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
-            enactBolus(doseId: doseId, units: units, activationType: activationType, completion: { error in
+            enactBolus(decisionId: decisionId, units: units, activationType: activationType, completion: { error in
                 if let error = error {
                     continuation.resume(throwing: error)
                 } else {
